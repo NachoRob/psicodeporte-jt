@@ -1,5 +1,6 @@
 ---
 import "../styles/Servicios.css";
+import VideoStickers from "./VideoStickers.astro";
 
 const services = [
   {
@@ -56,11 +57,14 @@ const services = [
 <section id="servicios" class="services-section">
   <div class="container">
     <div class="services__header">
-      <p class="section-eyebrow">Servicios</p>
-      <h2 class="section-title">Cuatro líneas de acompañamiento según tu objetivo</h2>
-      <p class="section-subtitle">
-        Cada proceso parte con evaluación inicial y objetivos claros para llevar lo entrenado a la práctica real.
-      </p>
+      <div>
+        <p class="section-eyebrow">Servicios</p>
+        <h2 class="section-title">Cuatro líneas de acompañamiento según tu objetivo</h2>
+        <p class="section-subtitle">
+          Cada proceso parte con evaluación inicial y objetivos claros para llevar lo entrenado a la práctica real.
+        </p>
+      </div>
+      <VideoStickers variant="bolt" class="services__sticker" />
     </div>
 
     <div class="services__grid">

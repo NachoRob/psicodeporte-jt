@@ -1,6 +1,7 @@
 ---
 import "../styles/BlogPreview.css";
 import { client, isSanityConfigured, sanityImage, FALLBACK_POSTS } from "../lib/sanity";
+import VideoStickers from "./VideoStickers.astro";
 
 let posts: any[] = [];
 
@@ -32,7 +33,10 @@ if (posts.length === 0) {
         <p class="section-eyebrow">Blog y recursos</p>
         <h2 class="section-title">Artículos sobre foco, ansiedad y rendimiento</h2>
       </div>
-      <a href="/blog" class="btn btn--outline-dark">Ver todos los artículos</a>
+      <div class="blog-preview__header-actions">
+        <VideoStickers variant="cross" class="blog-preview__sticker" />
+        <a href="/blog" class="btn btn--outline-dark">Ver todos los artículos</a>
+      </div>
     </div>
 
     <div class="blog-preview__grid">

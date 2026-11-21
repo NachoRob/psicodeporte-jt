@@ -12,6 +12,18 @@
   margin-block-end: 3rem;
 }
 
+.blog-preview__header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+@media (max-width: 640px) {
+  .blog-preview__sticker {
+    display: none;
+  }
+}
+
 .blog-preview__grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

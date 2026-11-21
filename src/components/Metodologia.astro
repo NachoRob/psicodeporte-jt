@@ -1,5 +1,6 @@
 ---
 import "../styles/Metodologia.css";
+import VideoStickers from "./VideoStickers.astro";
 
 const steps = [
   {
@@ -23,8 +24,11 @@ const steps = [
 <section id="metodologia" class="methodology-section">
   <div class="container">
     <div class="methodology__header">
-      <p class="section-eyebrow">Metodología</p>
-      <h2 class="section-title">Cómo trabajamos en cada proceso</h2>
+      <div>
+        <p class="section-eyebrow">Metodología</p>
+        <h2 class="section-title">Cómo trabajamos en cada proceso</h2>
+      </div>
+      <VideoStickers variant="brain-stairs" />
     </div>
 
     <div class="methodology__grid">

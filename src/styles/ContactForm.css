@@ -40,11 +40,19 @@
 }
 
 .contact-details__item {
-  padding: 1rem 1.15rem;
+  padding: 1rem 1.2rem;
   border-radius: 0;
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(151, 227, 245, 0.25);
-  border-inline-start: 3px solid var(--sand);
+  background-color: #111115;
+  border: 1.5px solid rgba(151, 228, 246, 0.45);
+  box-shadow: 5px 5px 0 0 var(--sand);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.contact-details__item:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 7px 7px 0 0 var(--sand);
 }
 
 .contact-details__item dt {
