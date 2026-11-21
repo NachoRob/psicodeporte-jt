@@ -1,0 +1,100 @@
+---
+import "../styles/Servicios.css";
+
+const services = [
+  {
+    index: "01",
+    tag: "Individual",
+    title: "Psicología Deportiva y Clínica",
+    description:
+      "Atención individual presencial en Maitencillo y online para adultos, adolescentes y deportistas amateurs o competitivos.",
+    points: [
+      "Ansiedad precompetitiva y estrés",
+      "Regulación emocional y foco atencional",
+      "Autoconfianza y recuperación post-lesión",
+    ],
+  },
+  {
+    index: "02",
+    tag: "Clubes y Grupos",
+    title: "Talleres para Deportistas y Clubes",
+    description:
+      "Instancias prácticas para equipos y academias enfocadas en herramientas concretas para competir bajo presión.",
+    points: [
+      "Gestión de la ansiedad en el deporte",
+      "Rutinas precompetitivas y de reinicio",
+      "Cohesión grupal y liderazgo deportivo",
+    ],
+  },
+  {
+    index: "03",
+    tag: "Familias",
+    title: "Charlas y Asesorías a Padres",
+    description:
+      "Orientación para madres, padres y apoderados que buscan acompañar el proceso deportivo de sus hijos de forma sana.",
+    points: [
+      "Manejo de expectativas y presión externa",
+      "Comunicación después de entrenamientos y torneos",
+      "Apoyo en etapas de frustración o lesiones",
+    ],
+  },
+  {
+    index: "04",
+    tag: "Empresas y Colegios",
+    title: "Team Building y Coaching Outdoor",
+    description:
+      "Experiencias en la naturaleza que combinan desafíos deportivos y reflexión guiada para fortalecer equipos.",
+    points: [
+      "Dinámicas en surf, kayak, trekking y orientación",
+      "Comunicación, confianza y resolución de problemas",
+      "Mindfulness y bienestar en entorno natural",
+    ],
+  },
+];
+---
+
+<section id="servicios" class="services-section">
+  <div class="container">
+    <div class="services__header">
+      <p class="section-eyebrow">Servicios</p>
+      <h2 class="section-title">Cuatro líneas de acompañamiento según tu objetivo</h2>
+      <p class="section-subtitle">
+        Cada proceso parte con evaluación inicial y objetivos claros para llevar lo entrenado a la práctica real.
+      </p>
+    </div>
+
+    <div class="services__grid">
+      {
+        services.map((service) => (
+          <article class="service-card">
+            <span class="service-card__tag">
+              {service.index} / {service.tag}
+            </span>
+            <h3 class="service-card__title">{service.title}</h3>
+            <p class="service-card__desc">{service.description}</p>
+            <ul class="service-card__list">
+              {service.points.map((point) => (
+                <li>{point}</li>
+              ))}
+            </ul>
+            <a href="#contacto" class="service-card__link">
+              Consultar disponibilidad <span class="service-card__arrow" aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    document.querySelectorAll<HTMLElement>(".service-card").forEach((card) => {
+      card.addEventListener("pointermove", (e) => {
+        const rect = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+      });
+    });
+  }
+</script>

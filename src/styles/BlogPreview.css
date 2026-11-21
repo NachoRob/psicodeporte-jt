@@ -1,0 +1,111 @@
+.blog-preview {
+  padding-block: 5.5rem;
+  background-color: var(--white);
+}
+
+.blog-preview__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-block-end: 3rem;
+}
+
+.blog-preview__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+}
+
+.preview-card {
+  background-color: var(--white);
+  border: 1px solid var(--ocean-deep);
+  border-radius: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.preview-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 0 var(--sand);
+}
+
+.preview-card__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: var(--ocean-deep);
+  border-block-end: 1px solid var(--ocean-deep);
+}
+
+.preview-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.preview-card__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--ice);
+  font-size: 0.85rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.preview-card__body {
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.preview-card__date {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--slate);
+  margin-block-end: 0.45rem;
+}
+
+.preview-card__title {
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: var(--ocean-deep);
+  line-height: 1.3;
+  margin-block-end: 0.65rem;
+}
+
+.preview-card__excerpt {
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-block-end: 1.25rem;
+  flex-grow: 1;
+}
+
+.preview-card__cta {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--ocean-mid);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 900px) {
+  .blog-preview {
+    padding-block: 4rem;
+  }
+
+  .blog-preview__grid {
+    grid-template-columns: 1fr;
+  }
+}

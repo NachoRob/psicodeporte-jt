@@ -1,0 +1,35 @@
+---
+import "../styles/BannerStats.css";
+
+const stats = [
+  {
+    value: "SIS 850605",
+    label: "Psicólogo acreditado",
+  },
+  {
+    value: "Univ. Austral",
+    label: "Diplomado en Psicología Deportiva",
+  },
+  {
+    value: "Presencial y Online",
+    label: "Maitencillo / Zapallar y todo Chile",
+  },
+  {
+    value: "Enfoque Clínico",
+    label: "Evaluación y seguimiento continuo",
+  },
+];
+---
+
+<section class="stats-banner" aria-label="Credenciales y modalidad">
+  <div class="container stats-banner__grid">
+    {
+      stats.map((item) => (
+        <div class="stats-banner__item">
+          <p class="stats-banner__value">{item.value}</p>
+          <p class="stats-banner__label">{item.label}</p>
+        </div>
+      ))
+    }
+  </div>
+</section>

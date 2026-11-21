@@ -1,0 +1,42 @@
+---
+import "../styles/Metodologia.css";
+
+const steps = [
+  {
+    number: "01",
+    title: "Evaluación y diagnóstico",
+    text: "Analizamos qué situaciones, pensamientos o presiones activan tu alerta y cómo impactan en tu cuerpo y decisión.",
+  },
+  {
+    number: "02",
+    title: "Entrenamiento mental",
+    text: "Aplicamos herramientas prácticas: respiración 6×6, visualización guiada, mindfulness, biofeedback y reencuadre cognitivo.",
+  },
+  {
+    number: "03",
+    title: "Transferencia y seguimiento",
+    text: "Llevamos las rutinas a entrenamientos, competencias y conversaciones clave con evaluación continua del proceso.",
+  },
+];
+---
+
+<section id="metodologia" class="methodology-section">
+  <div class="container">
+    <div class="methodology__header">
+      <p class="section-eyebrow">Metodología</p>
+      <h2 class="section-title">Cómo trabajamos en cada proceso</h2>
+    </div>
+
+    <div class="methodology__grid">
+      {
+        steps.map((step) => (
+          <article class="method-card">
+            <span class="method-card__num">{step.number}</span>
+            <h3 class="method-card__title">{step.title}</h3>
+            <p class="method-card__text">{step.text}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>

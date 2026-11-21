@@ -1,0 +1,83 @@
+---
+import "../styles/BlogPreview.css";
+import { client, isSanityConfigured, sanityImage, FALLBACK_POSTS } from "../lib/sanity";
+
+let posts: any[] = [];
+
+try {
+  if (!isSanityConfigured) throw new Error("Sanity not configured");
+  posts = await client.fetch(`
+    *[_type == "post"] | order(publishedAt desc)[0...3] {
+      title,
+      slug,
+      publishedAt,
+      mainImage,
+      category,
+      "excerpt": pt::text(body)[0..145]
+    }
+  `);
+} catch {
+  posts = FALLBACK_POSTS;
+}
+
+if (posts.length === 0) {
+  posts = FALLBACK_POSTS;
+}
+---
+
+<section class="blog-preview">
+  <div class="container">
+    <div class="blog-preview__header">
+      <div>
+        <p class="section-eyebrow">Blog y recursos</p>
+        <h2 class="section-title">Artículos sobre foco, ansiedad y rendimiento</h2>
+      </div>
+      <a href="/blog" class="btn btn--outline-dark">Ver todos los artículos</a>
+    </div>
+
+    <div class="blog-preview__grid">
+      {
+        posts.map((post) => {
+          const cover = post.mainImage
+            ? sanityImage(post.mainImage, { widths: [360, 640], aspect: 16 / 10 })
+            : null;
+
+          return (
+            <a href={`/blog/${post.slug.current}`} class="preview-card">
+              <div class="preview-card__media">
+                {cover ? (
+                  <img
+                    {...cover}
+                    sizes="(max-width: 820px) calc(100vw - 2.5rem), 360px"
+                    alt={post.title}
+                    loading="lazy"
+                    decoding="async"
+                    class="preview-card__img"
+                  />
+                ) : (
+                  <div class="preview-card__placeholder">
+                    <span>{post.category || "Psicología Deportiva"}</span>
+                  </div>
+                )}
+              </div>
+              <div class="preview-card__body">
+                {post.publishedAt && (
+                  <time class="preview-card__date">
+                    {new Date(post.publishedAt).toLocaleDateString("es-CL", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    })}
+                  </time>
+                )}
+                <h3 class="preview-card__title">{post.title}</h3>
+                <p class="preview-card__excerpt">{post.excerpt}</p>
+                <span class="preview-card__cta">Leer artículo &rarr;</span>
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </div>
+</section>

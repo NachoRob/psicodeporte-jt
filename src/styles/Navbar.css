@@ -1,0 +1,211 @@
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 50;
+  background-color: rgba(0, 0, 0, 0.96);
+  backdrop-filter: blur(10px);
+  border-block-end: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--white);
+}
+
+.site-header.is-measuring *,
+.site-header.is-measuring *::before,
+.site-header.is-measuring *::after {
+  transition: none !important;
+}
+
+.header-inner {
+  width: min(100% - 2.5rem, var(--container-max));
+  margin-inline: auto;
+  min-block-size: 4.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.header-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.site-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.site-logo__icon {
+  flex-shrink: 0;
+  display: block;
+}
+
+.site-logo__text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.site-logo__name {
+  font-weight: 700;
+  font-size: 0.98rem;
+  color: var(--white);
+}
+
+.site-logo__role {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sand);
+}
+
+.menu-button {
+  anchor-name: --menu-button;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border-radius: 2px;
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.menu-button:hover {
+  border-color: var(--sand);
+}
+
+.site-menu {
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.75rem;
+  inset-block-start: anchor(--menu-button bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(80dvw, 22rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 6rem);
+  margin-block-start: 0.5rem;
+  padding: 1rem;
+  overflow: auto;
+  list-style: none;
+  background-color: var(--ocean-deep);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 2px;
+  box-shadow: var(--shadow-elevated);
+  color: var(--white);
+}
+
+.site-menu[popover]:is(:popover-open, .\:popover-open) {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.site-menu__link {
+  display: block;
+  padding: 0.65rem 0.9rem;
+  border-radius: 2px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.88);
+  border-block-end: 2px solid transparent;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.site-menu__link:hover {
+  color: var(--white);
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.site-menu__link[aria-current="page"] {
+  color: var(--sand);
+  font-weight: 700;
+  border-block-end-color: var(--sand);
+}
+
+.site-menu__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-block-start: 0.35rem;
+  padding: 0.65rem 1.25rem;
+  border-radius: 2px;
+  background-color: var(--sand);
+  color: var(--ocean-deep);
+  font-weight: 700;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease;
+}
+
+.site-menu__cta:hover {
+  background-color: var(--sand-hover);
+}
+
+/* Wide inline navigation */
+.site-header.is-wide .menu-button {
+  display: none;
+}
+
+.site-header.is-wide .site-menu {
+  position: static;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.35rem;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site-header.is-wide .site-menu::backdrop {
+  display: none;
+}
+
+.site-header.is-wide .site-menu__link {
+  padding: 0.5rem 0.75rem;
+  border-radius: 0;
+}
+
+.site-header.is-wide .site-menu__link:hover {
+  background-color: transparent;
+  color: var(--sand);
+}
+
+.site-header.is-wide .site-menu__cta {
+  margin-block-start: 0;
+  margin-inline-start: 0.5rem;
+}
+
+@media (forced-colors: active) {
+  .site-header {
+    border-block-end: 1px solid CanvasText;
+  }
+
+  .site-menu__link[aria-current="page"] {
+    border-block-end: 2px solid Highlight;
+  }
+
+  .menu-button,
+  .site-menu {
+    border: 1px solid CanvasText;
+  }
+}

@@ -1,0 +1,198 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { client, isSanityConfigured, sanityImage, FALLBACK_POSTS } from "../../lib/sanity";
+
+let posts: any[] = [];
+
+try {
+  if (!isSanityConfigured) throw new Error("Sanity not configured");
+  posts = await client.fetch(`
+    *[_type == "post"] | order(publishedAt desc) {
+      title,
+      slug,
+      publishedAt,
+      mainImage,
+      category,
+      "excerpt": pt::text(body)[0..150]
+    }
+  `);
+} catch {
+  posts = FALLBACK_POSTS;
+}
+
+if (posts.length === 0) {
+  posts = FALLBACK_POSTS;
+}
+---
+
+<Layout
+  title="Blog · José Tomás Robles"
+  description="Artículos y herramientas de psicología deportiva, manejo de ansiedad y entrenamiento mental."
+>
+  <section class="blog-index container">
+    <a href="/" class="blog-index__back">&larr; Volver al inicio</a>
+
+    <header class="blog-index__header">
+      <p class="section-eyebrow">Blog y recursos</p>
+      <h1 class="section-title">Entrenamiento mental en la práctica</h1>
+      <p class="section-subtitle">
+        Guías breves y casos prácticos sobre foco, regulación emocional y rendimiento deportivo.
+      </p>
+    </header>
+
+    <div class="blog-grid">
+      {
+        posts.map((post, i) => {
+          const cover = post.mainImage
+            ? sanityImage(post.mainImage, { widths: [360, 640, 960], aspect: 3 / 2 })
+            : null;
+
+          return (
+            <a href={`/blog/${post.slug.current}`} class="blog-card">
+              <div class="blog-card__image-wrapper">
+                {cover ? (
+                  <img
+                    {...cover}
+                    sizes="(max-width: 720px) calc(100vw - 2.5rem), 340px"
+                    alt={post.title}
+                    class="blog-card__image"
+                    loading={i === 0 ? "eager" : "lazy"}
+                    fetchpriority={i === 0 ? "high" : undefined}
+                    decoding="async"
+                  />
+                ) : (
+                  <div class="blog-card__placeholder">
+                    <span>{post.category || "Psicología Deportiva"}</span>
+                  </div>
+                )}
+              </div>
+              <div class="blog-card__content">
+                {post.publishedAt && (
+                  <time class="blog-card__date">
+                    {new Date(post.publishedAt).toLocaleDateString("es-CL", {
+                      day: "numeric",
+                      month: "long",
+                      year: "numeric",
+                    })}
+                  </time>
+                )}
+                <h2 class="blog-card__title">{post.title}</h2>
+                <p class="blog-card__excerpt">{post.excerpt}</p>
+                <span class="blog-card__link">Leer artículo &rarr;</span>
+              </div>
+            </a>
+          );
+        })
+      }
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .blog-index {
+    padding-block: 3.5rem 6rem;
+  }
+
+  .blog-index__back {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--ocean-mid);
+    margin-block-end: 2rem;
+  }
+
+  .blog-index__back:hover {
+    color: var(--sand-hover);
+  }
+
+  .blog-index__header {
+    margin-block-end: 3.5rem;
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 2rem;
+  }
+
+  .blog-card {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--white);
+    border: 1px solid var(--border-hairline);
+    border-radius: 0;
+    overflow: hidden;
+    transition:
+      border-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .blog-card:hover {
+    border-color: var(--ocean-deep);
+    box-shadow: 6px 6px 0 0 var(--sand);
+  }
+
+  .blog-card__image-wrapper {
+    aspect-ratio: 3 / 2;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--ocean-deep) 0%, var(--ocean-mid) 100%);
+  }
+
+  .blog-card__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .blog-card__placeholder {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--sand);
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .blog-card__content {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .blog-card__date {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--slate);
+    margin-block-end: 0.45rem;
+  }
+
+  .blog-card__title {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--ocean-deep);
+    line-height: 1.3;
+    margin-block-end: 0.7rem;
+  }
+
+  .blog-card__excerpt {
+    font-size: 0.94rem;
+    color: var(--text-muted);
+    margin-block-end: 1.4rem;
+    flex-grow: 1;
+  }
+
+  .blog-card__link {
+    font-size: 0.86rem;
+    font-weight: 700;
+    color: var(--ocean-mid);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+</style>

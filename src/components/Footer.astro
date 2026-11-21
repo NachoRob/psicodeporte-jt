@@ -1,0 +1,60 @@
+---
+import "../styles/Footer.css";
+import BrandLogo from "./BrandLogo.astro";
+---
+
+<footer class="site-footer">
+  <div class="container footer__grid">
+    <div class="footer__brand">
+      <div class="footer__brand-head">
+        <BrandLogo size={44} class="footer__logo" />
+        <div>
+          <p class="footer__name">José Tomás Robles Rodríguez</p>
+          <p class="footer__tagline">
+            Psicólogo Deportivo y Clínico · Registro SIS 850605
+          </p>
+        </div>
+      </div>
+      <p class="footer__location">
+        Maitencillo / La Laguna de Zapallar, Chile · Atención presencial y online
+      </p>
+    </div>
+
+    <div class="footer__col">
+      <h2 class="footer__heading">Navegación</h2>
+      <ul class="footer__list">
+        <li><a href="/">Inicio</a></li>
+        <li><a href="/#sobre-mi">Sobre mí</a></li>
+        <li><a href="/#servicios">Servicios</a></li>
+        <li><a href="/#metodologia">Metodología</a></li>
+        <li><a href="/blog">Blog</a></li>
+        <li><a href="/#contacto">Agendar</a></li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h2 class="footer__heading">Contacto</h2>
+      <ul class="footer__list">
+        <li>
+          <a href="mailto:roblesjose01@gmail.com">roblesjose01@gmail.com</a>
+        </li>
+        <li>
+          <a href="tel:+56973945766">+56 9 7394 5766</a>
+        </li>
+        <li>
+          <a
+            href="https://www.instagram.com/psicodeportejose/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Instagram @psicodeportejose
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container footer__bottom">
+    <p>© {new Date().getFullYear()} José Tomás Robles · psicodeportejose.cl</p>
+  </div>
+</footer>

@@ -1,0 +1,230 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { client, isSanityConfigured, sanityImage, FALLBACK_POSTS } from "../../lib/sanity";
+import { PortableText } from "@portabletext/react";
+
+export async function getStaticPaths() {
+  if (!isSanityConfigured) {
+    return FALLBACK_POSTS.map((post) => ({
+      params: { slug: post.slug.current },
+      props: { fallbackPost: post },
+    }));
+  }
+
+  try {
+    const posts = await client.fetch(`*[_type == "post" && defined(slug.current)]{ slug }`);
+    if (posts.length === 0) {
+      return FALLBACK_POSTS.map((post) => ({
+        params: { slug: post.slug.current },
+        props: { fallbackPost: post },
+      }));
+    }
+    return posts.map((post: any) => ({
+      params: { slug: post.slug.current },
+    }));
+  } catch {
+    return FALLBACK_POSTS.map((post) => ({
+      params: { slug: post.slug.current },
+      props: { fallbackPost: post },
+    }));
+  }
+}
+
+const { slug } = Astro.params;
+const { fallbackPost } = Astro.props as { fallbackPost?: (typeof FALLBACK_POSTS)[number] };
+
+let post: any = null;
+
+if (isSanityConfigured && !fallbackPost) {
+  post = await client.fetch(
+    `*[_type == "post" && slug.current == $slug][0]{
+      title,
+      publishedAt,
+      category,
+      mainImage,
+      body
+    }`,
+    { slug },
+  );
+} else {
+  post = fallbackPost || FALLBACK_POSTS.find((p) => p.slug.current === slug);
+}
+
+if (!post) {
+  return Astro.redirect("/blog");
+}
+
+const cover = post.mainImage
+  ? sanityImage(post.mainImage, { widths: [480, 800, 1200], aspect: 2 })
+  : null;
+---
+
+<Layout title={`${post.title} · José Tomás Robles`}>
+  <article class="post">
+    <div class="container post__inner">
+      <a href="/blog" class="post__back">&larr; Volver al blog</a>
+
+      <header class="post__header">
+        {post.category && <p class="post__category">{post.category}</p>}
+        {
+          post.publishedAt && (
+            <time class="post__date">
+              {new Date(post.publishedAt).toLocaleDateString("es-CL", {
+                day: "numeric",
+                month: "long",
+                year: "numeric",
+              })}
+            </time>
+          )
+        }
+        <h1 class="post__title">{post.title}</h1>
+      </header>
+
+      {
+        cover && (
+          <div class="post__cover">
+            <img
+              {...cover}
+              sizes="(max-width: 800px) calc(100vw - 2.5rem), 800px"
+              alt={post.title}
+              loading="eager"
+              fetchpriority="high"
+              decoding="async"
+            />
+          </div>
+        )
+      }
+
+      <div class="post__content">
+        {
+          post.body ? (
+            <PortableText value={post.body} />
+          ) : (
+            <>
+              {post.paragraphs?.map((text: string) => <p>{text}</p>)}
+              {post.sections?.map((sec: { heading: string; body: string }) => (
+                <section class="post__section">
+                  <h2>{sec.heading}</h2>
+                  <p>{sec.body}</p>
+                </section>
+              ))}
+            </>
+          )
+        }
+      </div>
+
+      <footer class="post__footer">
+        <a href="/#contacto" class="btn btn--primary">Agendar sesión o consulta</a>
+        <a href="/blog" class="post__footer-back">&larr; Ver más artículos</a>
+      </footer>
+    </div>
+  </article>
+</Layout>
+
+<style>
+  .post {
+    padding-block: 3.5rem 6rem;
+  }
+
+  .post__inner {
+    max-inline-size: 760px;
+    margin-inline: auto;
+  }
+
+  .post__back {
+    display: inline-flex;
+    align-items: center;
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--ocean-mid);
+    margin-block-end: 2.25rem;
+  }
+
+  .post__back:hover {
+    color: var(--sand-hover);
+  }
+
+  .post__header {
+    margin-block-end: 2.5rem;
+  }
+
+  .post__category {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ocean-mid);
+    margin-block-end: 0.5rem;
+  }
+
+  .post__date {
+    display: block;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--slate);
+    margin-block-end: 0.75rem;
+  }
+
+  .post__title {
+    font-size: clamp(1.9rem, 4.2vw, 2.85rem);
+    font-weight: 800;
+    line-height: 1.15;
+    color: var(--ocean-deep);
+  }
+
+  .post__cover {
+    margin-block-end: 2.75rem;
+    border-radius: 0;
+    overflow: hidden;
+    border: 1px solid var(--border-hairline);
+  }
+
+  .post__cover img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    object-fit: cover;
+  }
+
+  .post__content {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--ink);
+  }
+
+  .post__content :global(p) {
+    margin-block-end: 1.4rem;
+  }
+
+  .post__content :global(h2) {
+    font-size: 1.45rem;
+    font-weight: 800;
+    color: var(--ocean-deep);
+    margin-block: 2.25rem 0.85rem;
+  }
+
+  .post__content :global(blockquote) {
+    border-inline-start: 4px solid var(--sand);
+    padding-inline-start: 1.25rem;
+    margin-block: 1.75rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .post__footer {
+    margin-block-start: 4rem;
+    padding-block-start: 2rem;
+    border-block-start: 1px solid var(--border-subtle);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+
+  .post__footer-back {
+    font-weight: 700;
+    font-size: 0.92rem;
+    color: var(--ocean-mid);
+  }
+</style>

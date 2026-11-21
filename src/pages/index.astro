@@ -1,0 +1,25 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Hero from "../components/Hero.astro";
+import BannerStats from "../components/BannerStats.astro";
+import QuienSoy from "../components/QuienSoy.astro";
+import Servicios from "../components/Servicios.astro";
+import Metodologia from "../components/Metodologia.astro";
+import Testimonios from "../components/Testimonios.astro";
+import BlogPreview from "../components/BlogPreview.astro";
+import ContactForm from "../components/ContactForm";
+---
+
+<Layout
+  title="José Tomás Robles · Psicólogo Deportivo y Clínico"
+  description="Entrena tu mente para rendir cuando importa. Psicología deportiva y clínica, talleres para clubes, asesorías a padres y team building outdoor."
+>
+  <Hero />
+  <BannerStats />
+  <QuienSoy />
+  <Servicios />
+  <Metodologia />
+  <Testimonios />
+  <BlogPreview />
+  <ContactForm client:load />
+</Layout>

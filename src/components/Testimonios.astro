@@ -1,0 +1,87 @@
+---
+import CheckerQuiltTestimonials from "./CheckerQuiltTestimonials";
+import type { Testimonial } from "./CheckerQuiltTestimonials";
+
+const testimonials: Testimonial[] = [
+  {
+    quote:
+      "En cuatro semanas pasé de bloquearme antes de cada campeonato a entrar al agua con foco y calma. La ansiedad no desapareció, pero dejó de controlarme.",
+    name: "M. R.",
+    context: "Surfista competitivo · Proceso individual",
+    photo: "/images/testimonios/testimonio-1.webp",
+    focus: "50% 25%",
+    alt: "Surfista competitivo mirando a cámara en la costa",
+  },
+  {
+    quote:
+      "Las asesorías para padres nos cambiaron la forma de acompañar a nuestro hijo después de los torneos. Hoy disfruta competir sin sentir nuestra presión encima.",
+    name: "C. V.",
+    context: "Madre de deportista formativo · Asesoría a padres",
+    photo: "/images/testimonios/testimonio-2.webp",
+    focus: "50% 25%",
+    alt: "Madre sonriendo al aire libre",
+  },
+  {
+    quote:
+      "El taller de gestión de la ansiedad le dio al equipo un lenguaje común para soltar el error rápido y volver al partido.",
+    name: "R. G.",
+    context: "Entrenador · Club deportivo",
+    photo: "/images/testimonios/testimonio-3.webp",
+    focus: "50% 25%",
+    alt: "Entrenador de club deportivo en cancha costera",
+  },
+  {
+    quote:
+      "Después de mi lesión tenía miedo de volver a exigir el cuerpo. El acompañamiento clínico me devolvió confianza para competir sin freno.",
+    name: "J. P.",
+    context: "Deportista amateur · Recuperación post-lesión",
+    photo: "/images/testimonios/testimonio-4.webp",
+    focus: "50% 25%",
+    alt: "Deportista sonriendo después de entrenar",
+  },
+  {
+    quote:
+      "Aplicar la respiración 6×6 y la visualización antes de cada serie me ayudó a leer mejor el mar y tomar decisiones claras bajo presión.",
+    name: "S. M.",
+    context: "Surfista juvenil · Sesiones online",
+    photo: "/images/testimonios/testimonio-5.webp",
+    focus: "50% 25%",
+    alt: "Surfista juvenil en la costa",
+  },
+  {
+    quote:
+      "La jornada outdoor nos sacó de la rutina. Combinar surf y reflexión guiada fortaleció la confianza y comunicación de todo el equipo.",
+    name: "F. L.",
+    context: "Líder de equipo · Team Building Outdoor",
+    photo: "/images/testimonios/testimonio-6.webp",
+    focus: "50% 25%",
+    alt: "Líder de equipo al aire libre frente a cerros costeros",
+  },
+];
+---
+
+<div id="testimonios">
+  <CheckerQuiltTestimonials
+    client:visible
+    testimonials={testimonials}
+    heading="En sus propias palabras."
+    cta={{ label: "Agendar evaluación", href: "#contacto" }}
+    palette={{
+      band: "#000000",
+      bandInk: "#E5FF00",
+      fieldA: "#97E4F6",
+      inkA: "#000000",
+      fieldB: "#E5FF00",
+      inkB: "#000000",
+      plate: "#580AAC",
+      plateInk: "#FFFFFF",
+    }}
+    height="clamp(440px, 48cqi, 620px)"
+    mobileHeight="min(520px, calc(100svh - 140px))"
+    quoteFont="var(--font-sans)"
+    uiFont="var(--font-sans)"
+    rows={2}
+    autoplay={7500}
+    ariaLabel="Testimonios de deportistas, familias y equipos"
+  />
+</div>

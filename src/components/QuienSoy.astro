@@ -1,0 +1,39 @@
+---
+import "../styles/QuienSoy.css";
+import BrandLogo from "./BrandLogo.astro";
+
+const credentials = [
+  "Licenciado en Psicología — Universidad de las Américas",
+  "Diplomado en Psicología Deportiva — Universidad Austral de Buenos Aires",
+  "Certificaciones Academia EMD: Neurociencia en el Fútbol, Liderazgo y Comunicación, Manejo de la Ansiedad, Técnicas Psicológicas y Trabajo Neurocognitivo",
+  "Psicólogo clínico y deportivo independiente en Maitencillo y modalidad online (adultos, adolescentes y deportistas)",
+];
+---
+
+<section id="sobre-mi" class="about-section">
+  <div class="container about__grid">
+    <div class="about__media">
+      <div class="about__portrait-card">
+        <BrandLogo size={92} class="about__logo" />
+        <p class="about__portrait-name">José Tomás Robles Rodríguez</p>
+        <p class="about__portrait-role">Psicólogo Deportivo y Clínico</p>
+        <span class="about__portrait-sis">Registro SIS 850605</span>
+      </div>
+    </div>
+
+    <div class="about__content">
+      <p class="section-eyebrow">Sobre mí</p>
+      <h2 class="section-title">Psicología basada en evidencia para el deporte y la vida diaria</h2>
+      <p class="about__lead">
+        Acompaño a deportistas amateurs y competitivos, adolescentes, adultos y equipos a entrenar sus habilidades mentales bajo presión.
+      </p>
+      <p class="about__text">
+        Integro técnicas cognitivo-conductuales, psicoeducación, respiración consciente, visualización guiada, biofeedback y mindfulness en planes individualizados con seguimiento sistemático.
+      </p>
+
+      <ul class="about__credentials">
+        {credentials.map((item) => <li>{item}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,108 @@
+---
+import "../styles/Hero.css";
+
+const phrases = [
+  "La ansiedad no se elimina, se entrena",
+  "Detecta · Regula · Vuelve",
+  "Respiración 6 × 6",
+  "Concentrarse es aprender a volver",
+  "El error ya pasó · Vuelve a la tarea",
+  "Entrena tu mente igual que tu cuerpo",
+];
+---
+
+<section class="hero">
+  <img
+    class="hero__bg-img"
+    src="/images/hero-surf.webp"
+    alt=""
+    aria-hidden="true"
+    width="1600"
+    height="900"
+    fetchpriority="high"
+    loading="eager"
+    decoding="async"
+  />
+  <div class="hero__scrim" aria-hidden="true"></div>
+
+  <div class="container hero__container">
+    <div class="hero__inner">
+      <div class="hero__accent-bar hero__reveal hero__reveal--1" aria-hidden="true"></div>
+      <p class="hero__eyebrow hero__reveal hero__reveal--1">PSICOLOGÍA DEPORTIVA Y CLÍNICA</p>
+      <h1 class="hero__title hero__reveal hero__reveal--2">
+        Entrena tu mente para rendir <span class="hero__title--accent">cuando importa.</span>
+      </h1>
+      <p class="hero__subtitle hero__reveal hero__reveal--3">
+        Acompañamiento para deportistas, clubes, padres y equipos. Atención presencial en Maitencillo y online.
+      </p>
+
+      <div class="hero__actions hero__reveal hero__reveal--4">
+        <a href="#contacto" class="btn btn--primary">
+          Agendar sesión
+          <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a href="#servicios" class="btn btn--hero-light">Ver servicios</a>
+      </div>
+
+      <ul class="hero__badges hero__reveal hero__reveal--4" aria-label="Credenciales principales">
+        <li class="hero__badge">Registro SIS 850605</li>
+        <li class="hero__badge">Maitencillo y Online</li>
+        <li class="hero__badge">Deportistas, Clubes y Padres</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="hero-ticker" aria-label="Principios de entrenamiento mental">
+    <div class="hero-ticker__viewport">
+      <div class="hero-ticker__track">
+        <ul class="hero-ticker__group">
+          {
+            phrases.map((phrase) => (
+              <li class="hero-ticker__item">
+                <span>{phrase}</span>
+                <span class="hero-ticker__sep" aria-hidden="true">/</span>
+              </li>
+            ))
+          }
+        </ul>
+        <ul class="hero-ticker__group" aria-hidden="true">
+          {
+            phrases.map((phrase) => (
+              <li class="hero-ticker__item">
+                <span>{phrase}</span>
+                <span class="hero-ticker__sep">/</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+    <button
+      type="button"
+      class="hero-ticker__toggle"
+      aria-label="Pausar franja de frases"
+      aria-pressed="false"
+    >
+      Pausar
+    </button>
+  </div>
+</section>
+
+<script>
+  const ticker = document.querySelector(".hero-ticker") as HTMLElement | null;
+  const toggleBtn = ticker?.querySelector(".hero-ticker__toggle") as HTMLButtonElement | null;
+
+  if (ticker && toggleBtn) {
+    toggleBtn.addEventListener("click", () => {
+      const paused = ticker.dataset.paused === "true";
+      const nextPaused = !paused;
+      ticker.dataset.paused = String(nextPaused);
+      toggleBtn.setAttribute("aria-pressed", String(nextPaused));
+      toggleBtn.setAttribute(
+        "aria-label",
+        nextPaused ? "Reanudar franja de frases" : "Pausar franja de frases",
+      );
+      toggleBtn.textContent = nextPaused ? "Reanudar" : "Pausar";
+    });
+  }
+</script>

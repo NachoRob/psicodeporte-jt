@@ -1,0 +1,74 @@
+.methodology-section {
+  padding-block: 5.5rem;
+  background-color: var(--ocean-deep);
+  color: var(--white);
+}
+
+.methodology-section .section-eyebrow {
+  color: var(--ice);
+}
+
+.methodology-section .section-title {
+  color: var(--white);
+}
+
+.methodology__header {
+  margin-block-end: 3rem;
+}
+
+.methodology__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background-color: rgba(151, 227, 245, 0.25);
+  border: 1px solid rgba(151, 227, 245, 0.25);
+}
+
+.method-card {
+  padding: 2.25rem;
+  background-color: #0d0d10;
+  transition: box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.method-card:hover {
+  background-color: #170a28;
+  box-shadow: inset 0 4px 0 0 var(--sand);
+}
+
+.method-card__num {
+  display: inline-block;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--sand);
+  border-block-end: 3px solid var(--ice);
+  padding-block-end: 0.25rem;
+  line-height: 1;
+  margin-block-end: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.method-card__title {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--white);
+  margin-block-end: 0.65rem;
+}
+
+.method-card__text {
+  font-size: 0.94rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+@media (max-width: 860px) {
+  .methodology-section {
+    padding-block: 4rem;
+  }
+
+  .methodology__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .method-card {
+    padding: 1.75rem;
+  }
+}

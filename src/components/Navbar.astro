@@ -1,0 +1,148 @@
+---
+import "../styles/Navbar.css";
+import BrandLogo from "./BrandLogo.astro";
+
+const pathname = Astro.url.pathname;
+const isHome = pathname === "/";
+const isBlog = pathname.startsWith("/blog");
+
+const navItems = [
+  { label: "Inicio", href: "/", current: isHome },
+  { label: "Sobre mí", href: "/#sobre-mi", current: false },
+  { label: "Servicios", href: "/#servicios", current: false },
+  { label: "Metodología", href: "/#metodologia", current: false },
+  { label: "Blog", href: "/blog", current: isBlog },
+];
+---
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="/">
+      <BrandLogo size={42} class="site-logo__icon" />
+      <span class="site-logo__text">
+        <span class="site-logo__name">José Tomás Robles</span>
+        <span class="site-logo__role">Psicólogo Deportivo</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label="Navegación principal">
+      <button
+        class="menu-button"
+        type="button"
+        popovertarget="site-menu"
+        popovertargetaction="toggle"
+        aria-controls="site-menu"
+      >
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2.2"
+          stroke-linecap="round"
+          aria-hidden="true"
+        >
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+        <span>Menú</span>
+      </button>
+
+      <ul id="site-menu" class="site-menu" popover="auto">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                href={item.href}
+                class="site-menu__link"
+                aria-current={item.current ? "page" : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li>
+          <a href="/#contacto" class="site-menu__cta">Agendar</a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
+    const s = document.createElement("script");
+    s.type = "module";
+    s.src = "https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js";
+    document.head.appendChild(s);
+  }
+
+  const header = document.querySelector(".site-header") as HTMLElement | null;
+  const inner = header?.querySelector(".header-inner") as HTMLElement | null;
+  const menu = document.getElementById("site-menu") as HTMLElement | null;
+
+  if (header && inner && menu) {
+    let lastCollapsedWidth = 0;
+
+    const updateNavLayout = (force = false) => {
+      const wasWide = header.classList.contains("is-wide");
+      const currentWidth = header.clientWidth;
+
+      if (!wasWide && !force && currentWidth <= lastCollapsedWidth) {
+        return;
+      }
+
+      const wasOpen =
+        menu.hasAttribute("popover") &&
+        (menu.matches(":popover-open") || menu.classList.contains(":popover-open"));
+
+      header.classList.add("is-measuring");
+      header.classList.add("is-wide");
+      menu.removeAttribute("popover");
+
+      const fits = inner.scrollWidth <= inner.clientWidth;
+
+      header.classList.toggle("is-wide", fits);
+
+      if (fits) {
+        menu.removeAttribute("popover");
+      } else {
+        menu.setAttribute("popover", "auto");
+        lastCollapsedWidth = currentWidth;
+        if (wasOpen && typeof menu.showPopover === "function") {
+          menu.showPopover();
+        }
+      }
+
+      requestAnimationFrame(() => {
+        header.classList.remove("is-measuring");
+      });
+    };
+
+    updateNavLayout(true);
+
+    const ro = new ResizeObserver(() => {
+      updateNavLayout(false);
+    });
+    ro.observe(header);
+    ro.observe(menu);
+
+    menu.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", () => {
+        if (
+          !header.classList.contains("is-wide") &&
+          typeof menu.hidePopover === "function"
+        ) {
+          try {
+            menu.hidePopover();
+          } catch {
+            // Ignore if already closed
+          }
+        }
+      });
+    });
+  }
+</script>
