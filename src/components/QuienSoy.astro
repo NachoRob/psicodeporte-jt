@@ -67,7 +67,7 @@ const credentials = [
   const video = frame?.querySelector(".about__video") as HTMLVideoElement | null;
   const playBtn = frame?.querySelector(".about__play-overlay") as HTMLButtonElement | null;
 
-  if (video && playBtn) {
+  if (frame && video && playBtn) {
     playBtn.addEventListener("click", () => {
       playBtn.hidden = true;
       video.controls = true;
@@ -77,6 +77,24 @@ const credentials = [
     video.addEventListener("ended", () => {
       video.controls = false;
       playBtn.hidden = false;
+    });
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting && !video.paused) {
+            video.pause();
+          }
+        }
+      },
+      { threshold: 0.25 },
+    );
+    observer.observe(frame);
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && !video.paused) {
+        video.pause();
+      }
     });
   }
 </script>
