@@ -144,7 +144,7 @@ textarea {
 .section-subtitle {
   font-size: 1.05rem;
   color: var(--text-muted);
-  max-width: 62ch;
+  text-wrap: pretty;
   margin-top: 0.85rem;
 }
 

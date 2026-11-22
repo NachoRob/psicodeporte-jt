@@ -1,6 +1,5 @@
 ---
 import "../styles/Metodologia.css";
-import VideoStickers from "./VideoStickers.astro";
 
 const steps = [
   {
@@ -28,7 +27,17 @@ const steps = [
         <p class="section-eyebrow">Metodología</p>
         <h2 class="section-title">Cómo trabajamos en cada proceso</h2>
       </div>
-      <VideoStickers variant="brain-stairs" />
+      <figure class="methodology__mascot">
+        <img
+          src="/images/cerebro-cartoon.webp"
+          alt="Ilustración de un cerebro deportista subiendo escalones hacia arriba"
+          width="640"
+          height="571"
+          loading="lazy"
+          decoding="async"
+        />
+        <figcaption class="methodology__mascot-caption">+1% CADA DÍA</figcaption>
+      </figure>
     </div>
 
     <div class="methodology__grid">
