@@ -1,7 +1,7 @@
 .services-section {
   padding-block: 5.5rem;
   background-color: #e1f8fe;
-  background-image: url("/images/pattern-trueno-cerebro.svg");
+  background-image: var(--services-pattern);
   background-repeat: repeat;
   background-size: 280px 280px;
 }

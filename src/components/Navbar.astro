@@ -1,23 +1,24 @@
 ---
 import "../styles/Navbar.css";
 import BrandLogo from "./BrandLogo.astro";
+import { BASE, withBase } from "../lib/url";
 
 const pathname = Astro.url.pathname;
-const isHome = pathname === "/";
-const isBlog = pathname.startsWith("/blog");
+const isHome = pathname === BASE || pathname === BASE.replace(/\/$/, "");
+const isBlog = pathname.startsWith(withBase("blog"));
 
 const navItems = [
-  { label: "Inicio", href: "/", current: isHome },
-  { label: "Sobre mí", href: "/#sobre-mi", current: false },
-  { label: "Servicios", href: "/#servicios", current: false },
-  { label: "Metodología", href: "/#metodologia", current: false },
-  { label: "Blog", href: "/blog", current: isBlog },
+  { label: "Inicio", href: withBase(""), current: isHome },
+  { label: "Sobre mí", href: withBase("#sobre-mi"), current: false },
+  { label: "Servicios", href: withBase("#servicios"), current: false },
+  { label: "Metodología", href: withBase("#metodologia"), current: false },
+  { label: "Blog", href: withBase("blog"), current: isBlog },
 ];
 ---
 
 <header class="site-header">
   <div class="header-inner">
-    <a class="site-logo" href="/">
+    <a class="site-logo" href={withBase("")}>
       <BrandLogo size={42} class="site-logo__icon" />
       <span class="site-logo__text">
         <span class="site-logo__name">José Tomás Robles</span>
@@ -65,7 +66,7 @@ const navItems = [
           ))
         }
         <li>
-          <a href="/#contacto" class="site-menu__cta">Agendar</a>
+          <a href={withBase("#contacto")} class="site-menu__cta">Agendar</a>
         </li>
       </ul>
     </nav>

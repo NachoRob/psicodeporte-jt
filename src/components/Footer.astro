@@ -1,6 +1,7 @@
 ---
 import "../styles/Footer.css";
 import BrandLogo from "./BrandLogo.astro";
+import { withBase } from "../lib/url";
 ---
 
 <footer class="site-footer">
@@ -23,12 +24,12 @@ import BrandLogo from "./BrandLogo.astro";
     <div class="footer__col">
       <h2 class="footer__heading">Navegación</h2>
       <ul class="footer__list">
-        <li><a href="/">Inicio</a></li>
-        <li><a href="/#sobre-mi">Sobre mí</a></li>
-        <li><a href="/#servicios">Servicios</a></li>
-        <li><a href="/#metodologia">Metodología</a></li>
-        <li><a href="/blog">Blog</a></li>
-        <li><a href="/#contacto">Agendar</a></li>
+        <li><a href={withBase("")}>Inicio</a></li>
+        <li><a href={withBase("#sobre-mi")}>Sobre mí</a></li>
+        <li><a href={withBase("#servicios")}>Servicios</a></li>
+        <li><a href={withBase("#metodologia")}>Metodología</a></li>
+        <li><a href={withBase("blog")}>Blog</a></li>
+        <li><a href={withBase("#contacto")}>Agendar</a></li>
       </ul>
     </div>
 

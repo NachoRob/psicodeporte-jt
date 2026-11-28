@@ -1,5 +1,6 @@
 ---
 import "../styles/Servicios.css";
+import { withBase } from "../lib/url";
 
 const services = [
   {
@@ -53,7 +54,11 @@ const services = [
 ];
 ---
 
-<section id="servicios" class="services-section">
+<section
+  id="servicios"
+  class="services-section"
+  style={`--services-pattern: url("${withBase("images/pattern-trueno-cerebro.svg")}")`}
+>
   <div class="container">
     <div class="services__header">
       <div>

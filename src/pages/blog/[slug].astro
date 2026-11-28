@@ -2,6 +2,7 @@
 import Layout from "../../layouts/Layout.astro";
 import { client, isSanityConfigured, sanityImage, FALLBACK_POSTS } from "../../lib/sanity";
 import { PortableText } from "@portabletext/react";
+import { withBase } from "../../lib/url";
 
 export async function getStaticPaths() {
   if (!isSanityConfigured) {
@@ -51,7 +52,7 @@ if (isSanityConfigured && !fallbackPost) {
 }
 
 if (!post) {
-  return Astro.redirect("/blog");
+  return Astro.redirect(withBase("blog"));
 }
 
 const cover = post.mainImage
@@ -62,7 +63,7 @@ const cover = post.mainImage
 <Layout title={`${post.title} · José Tomás Robles`}>
   <article class="post">
     <div class="container post__inner">
-      <a href="/blog" class="post__back">&larr; Volver al blog</a>
+      <a href={withBase("blog")} class="post__back">&larr; Volver al blog</a>
 
       <header class="post__header">
         {post.category && <p class="post__category">{post.category}</p>}
@@ -114,8 +115,8 @@ const cover = post.mainImage
       </div>
 
       <footer class="post__footer">
-        <a href="/#contacto" class="btn btn--primary">Agendar sesión o consulta</a>
-        <a href="/blog" class="post__footer-back">&larr; Ver más artículos</a>
+        <a href={withBase("#contacto")} class="btn btn--primary">Agendar sesión o consulta</a>
+        <a href={withBase("blog")} class="post__footer-back">&larr; Ver más artículos</a>
       </footer>
     </div>
   </article>

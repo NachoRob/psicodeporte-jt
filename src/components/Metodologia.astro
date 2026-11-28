@@ -1,5 +1,6 @@
 ---
 import "../styles/Metodologia.css";
+import { withBase } from "../lib/url";
 
 const steps = [
   {
@@ -29,7 +30,7 @@ const steps = [
       </div>
       <figure class="methodology__mascot">
         <img
-          src="/images/cerebro-cartoon.webp"
+          src={withBase("images/cerebro-cartoon.webp")}
           alt="Ilustración de un cerebro deportista subiendo escalones hacia arriba"
           width="640"
           height="571"

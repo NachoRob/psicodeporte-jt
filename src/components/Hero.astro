@@ -1,5 +1,6 @@
 ---
 import "../styles/Hero.css";
+import { withBase } from "../lib/url";
 
 const phrases = [
   "La ansiedad no se elimina, se entrena",
@@ -14,7 +15,7 @@ const phrases = [
 <section class="hero">
   <img
     class="hero__bg-img"
-    src="/images/hero-surf.webp"
+    src={withBase("images/hero-surf.webp")}
     alt=""
     aria-hidden="true"
     width="1600"

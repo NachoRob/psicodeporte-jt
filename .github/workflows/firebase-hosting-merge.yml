@@ -1,11 +1,7 @@
 name: Deploy to Firebase Hosting on merge
 
 on:
-  push:
-    branches:
-      - main
-  repository_dispatch:
-    types: [sanity-deploy]
+  workflow_dispatch:
 
 jobs:
   build_and_deploy:

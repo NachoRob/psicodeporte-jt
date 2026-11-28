@@ -1,6 +1,7 @@
 ---
 import CheckerQuiltTestimonials from "./CheckerQuiltTestimonials";
 import type { Testimonial } from "./CheckerQuiltTestimonials";
+import { withBase } from "../lib/url";
 
 const testimonials: Testimonial[] = [
   {
@@ -8,7 +9,7 @@ const testimonials: Testimonial[] = [
       "Mi trabajo con el Jose ha sido clave en mi desarrollo como deportista y también como persona. Me ha ayudado con el manejo de la presión, a volver al foco, fortalecer mi confianza y principalmente a disfrutar del proceso. El trabajo mental ha sido una parte súper importante en mi evolución como deportista durante este último año, que comencé a trabajar con él.",
     name: "Deportista Team Chile",
     context: "Proceso individual · 1 año",
-    photo: "/images/testimonios/testimonio-1.webp?v=2",
+    photo: withBase("images/testimonios/testimonio-1.webp?v=2"),
     focus: "60% 45%",
     alt: "Deportista de Team Chile surfeando una ola a contraluz",
   },
@@ -17,7 +18,7 @@ const testimonials: Testimonial[] = [
       "En todo el tiempo que llevo trabajando con José Tomás he podido sentirme mucho mejor y seguro a la hora de competir, sabiendo que se puede lograr todo lo que me proponga y disfrutando cada momento en las competencias.",
     name: "Tomás García de la Huerta",
     context: "13° del mundo ISA · 2× campeón nacional · Seleccionado nacional",
-    photo: "/images/testimonios/testimonio-2.webp?v=2",
+    photo: withBase("images/testimonios/testimonio-2.webp?v=2"),
     focus: "50% 72%",
     alt: "Tomás García de la Huerta surfeando una ola en competencia",
   },
@@ -26,7 +27,7 @@ const testimonials: Testimonial[] = [
       "El taller de gestión de la ansiedad le dio al equipo un lenguaje común para soltar el error rápido y volver al partido.",
     name: "R. G.",
     context: "Entrenador · Club deportivo",
-    photo: "/images/testimonios/testimonio-3.webp",
+    photo: withBase("images/testimonios/testimonio-3.webp"),
     focus: "50% 25%",
     alt: "Entrenador de club deportivo en cancha costera",
   },
@@ -35,7 +36,7 @@ const testimonials: Testimonial[] = [
       "Después de mi lesión tenía miedo de volver a exigir el cuerpo. El acompañamiento clínico me devolvió confianza para competir sin freno.",
     name: "J. P.",
     context: "Deportista amateur · Recuperación post-lesión",
-    photo: "/images/testimonios/testimonio-4.webp",
+    photo: withBase("images/testimonios/testimonio-4.webp"),
     focus: "50% 25%",
     alt: "Deportista sonriendo después de entrenar",
   },
@@ -44,7 +45,7 @@ const testimonials: Testimonial[] = [
       "Aplicar la respiración 6×6 y la visualización antes de cada serie me ayudó a leer mejor el mar y tomar decisiones claras bajo presión.",
     name: "S. M.",
     context: "Surfista juvenil · Sesiones online",
-    photo: "/images/testimonios/testimonio-5.webp",
+    photo: withBase("images/testimonios/testimonio-5.webp"),
     focus: "50% 25%",
     alt: "Surfista juvenil en la costa",
   },
@@ -53,7 +54,7 @@ const testimonials: Testimonial[] = [
       "La jornada outdoor nos sacó de la rutina. Combinar surf y reflexión guiada fortaleció la confianza y comunicación de todo el equipo.",
     name: "F. L.",
     context: "Líder de equipo · Team Building Outdoor",
-    photo: "/images/testimonios/testimonio-6.webp",
+    photo: withBase("images/testimonios/testimonio-6.webp"),
     focus: "50% 25%",
     alt: "Líder de equipo al aire libre frente a cerros costeros",
   },

@@ -1,5 +1,6 @@
 ---
 import "../styles/QuienSoy.css";
+import { withBase } from "../lib/url";
 
 const credentials = [
   "Licenciado en Psicología — Universidad de las Américas",
@@ -17,11 +18,11 @@ const credentials = [
           class="about__video"
           preload="none"
           playsinline
-          poster="/videos/intro-jt-poster.webp"
+          poster={withBase("videos/intro-jt-poster.webp")}
           width="540"
           height="960"
         >
-          <source src="/videos/intro-jt.mp4" type="video/mp4" />
+          <source src={withBase("videos/intro-jt.mp4")} type="video/mp4" />
         </video>
 
         <button

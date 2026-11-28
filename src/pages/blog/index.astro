@@ -1,6 +1,7 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import { client, isSanityConfigured, sanityImage, FALLBACK_POSTS } from "../../lib/sanity";
+import { withBase } from "../../lib/url";
 
 let posts: any[] = [];
 
@@ -30,7 +31,7 @@ if (posts.length === 0) {
   description="Artículos y herramientas de psicología deportiva, manejo de ansiedad y entrenamiento mental."
 >
   <section class="blog-index container">
-    <a href="/" class="blog-index__back">&larr; Volver al inicio</a>
+    <a href={withBase("")} class="blog-index__back">&larr; Volver al inicio</a>
 
     <header class="blog-index__header">
       <p class="section-eyebrow">Blog y recursos</p>
@@ -48,7 +49,7 @@ if (posts.length === 0) {
             : null;
 
           return (
-            <a href={`/blog/${post.slug.current}`} class="blog-card">
+            <a href={withBase(`blog/${post.slug.current}`)} class="blog-card">
               <div class="blog-card__image-wrapper">
                 {cover ? (
                   <img
