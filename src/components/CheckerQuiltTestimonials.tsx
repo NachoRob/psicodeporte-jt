@@ -468,7 +468,7 @@ function QuoteTile({
     const cap = narrow ? { l: 24, m: 21, s: 19 }[size] : { l: 30, m: 25, s: 21 }[size]
     const hi = Math.min(cap, availW / (narrow ? 11 : 12))
     const set = (n: number) => fig.style.setProperty("--cq-fs", n + "px")
-    const best = fitSize(15, hi, (n) => {
+    const best = fitSize(13, hi, (n) => {
       set(n)
       return words.offsetHeight <= availH
     })
